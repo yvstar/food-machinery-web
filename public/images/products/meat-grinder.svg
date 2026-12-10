@@ -25,7 +25,7 @@
       <!-- control panel -->
       <rect x="375" y="420" width="145" height="90" rx="4" fill="#E2E8F0"/>
       <circle cx="575" cy="465" r="14" fill="#0284C7" stroke="none"/>
-      <circle cx="625" cy="465" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="625" cy="465" r="14" fill="#0F172A" stroke="none"/>
     </g>
     <line x1="360" y1="660" x2="360" y2="690" stroke="#334155" stroke-width="5"/><rect x="344" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="720" y1="660" x2="720" y2="690" stroke="#334155" stroke-width="5"/><rect x="704" y="690" width="32" height="8" rx="2" fill="#334155"/>
     <g stroke="#0284C7" stroke-width="2" fill="none">

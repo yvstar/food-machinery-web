@@ -26,7 +26,7 @@
       <!-- control panel -->
       <rect x="460" y="510" width="130" height="75" rx="4" fill="#334155"/>
       <circle cx="645" cy="548" r="14" fill="#38BDF8" stroke="none"/>
-      <circle cx="695" cy="548" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="695" cy="548" r="14" fill="#0F172A" stroke="none"/>
       <!-- discharge chute & cubes -->
       <path d="M840 420 L980 510 L980 555 L840 480 Z" fill="#334155"/>
       <rect x="890" y="480" width="18" height="18" rx="2" fill="#1E293B"/><rect x="920" y="496" width="18" height="18" rx="2" fill="#1E293B"/><rect x="950" y="512" width="18" height="18" rx="2" fill="#1E293B"/>

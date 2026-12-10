@@ -23,7 +23,7 @@
       <circle cx="560" cy="395" r="34" fill="#FFFFFF"/>
       <rect x="370" y="480" width="150" height="80" rx="4" fill="#E2E8F0"/>
       <circle cx="600" cy="520" r="14" fill="#0284C7" stroke="none"/>
-      <circle cx="650" cy="520" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="650" cy="520" r="14" fill="#0F172A" stroke="none"/>
       <!-- output conveyor -->
       <rect x="790" y="430" width="270" height="28" rx="14" fill="#E2E8F0"/>
       <path d="M818 430 Q 840 400 862 430 Z" fill="#FFFFFF"/><path d="M878 430 Q 900 400 922 430 Z" fill="#FFFFFF"/><path d="M938 430 Q 960 400 982 430 Z" fill="#FFFFFF"/><path d="M998 430 Q 1020 400 1042 430 Z" fill="#FFFFFF"/>

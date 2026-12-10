@@ -26,7 +26,7 @@
       <!-- control panel -->
       <rect x="345" y="490" width="160" height="80" rx="4" fill="#334155"/>
       <circle cx="560" cy="530" r="14" fill="#38BDF8" stroke="none"/>
-      <circle cx="610" cy="530" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="610" cy="530" r="14" fill="#0F172A" stroke="none"/>
       <!-- output belt with pleated buns -->
       <rect x="750" y="460" width="290" height="28" rx="14" fill="#334155"/>
       <path d="M786 460 Q 810 422 834 460 Z" fill="#1E293B"/><path d="M856 460 Q 880 422 904 460 Z" fill="#1E293B"/><path d="M926 460 Q 950 422 974 460 Z" fill="#1E293B"/><path d="M986 460 Q 1010 422 1034 460 Z" fill="#1E293B"/>

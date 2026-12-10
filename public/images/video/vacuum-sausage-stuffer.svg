@@ -21,7 +21,7 @@
       <rect x="380" y="375" width="170" height="105" rx="6" fill="#334155"/>
       <path d="M400 450 L440 415 L480 430 L530 395" fill="none" stroke="#38BDF8" stroke-width="3"/>
       <circle cx="620" cy="410" r="14" fill="#38BDF8" stroke="none"/>
-      <circle cx="670" cy="410" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="670" cy="410" r="14" fill="#0F172A" stroke="none"/>
       <!-- vacuum chamber door -->
       <rect x="380" y="510" width="350" height="110" rx="6" fill="#334155"/>
       <!-- linking & stuffing horn -->

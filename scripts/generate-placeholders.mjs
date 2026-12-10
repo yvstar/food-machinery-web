@@ -116,7 +116,7 @@ const drawings = {
       <rect x="880" y="380" width="140" height="220" rx="6" fill="${t.fill}"/>
       <rect x="900" y="405" width="100" height="70" rx="4" fill="${t.fill2}"/>
       <circle cx="925" cy="510" r="11" fill="${t.accent}" stroke="none"/>
-      <circle cx="975" cy="510" r="11" fill="#EA580C" stroke="none"/>
+      <circle cx="975" cy="510" r="11" fill="#0F172A" stroke="none"/>
       <!-- vacuum pump -->
       <rect x="170" y="500" width="120" height="100" rx="8" fill="${t.fill}"/>
       <circle cx="230" cy="550" r="28" fill="none"/>
@@ -138,7 +138,7 @@ const drawings = {
       <!-- control panel -->
       <rect x="480" y="500" width="120" height="70" rx="4" fill="${t.fill2}"/>
       <circle cx="650" cy="535" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="700" cy="535" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="700" cy="535" r="14" fill="#0F172A" stroke="none"/>
       <!-- discharge chute -->
       <path d="M760 430 L930 500 L930 530 L760 470 Z" fill="${t.fill2}"/>
       ${[820, 860, 900].map((x, i) => `<circle cx="${x}" cy="${478 + i * 14}" r="12" fill="${t.fill}"/>`).join('')}
@@ -164,7 +164,7 @@ const drawings = {
       <path d="M800 470 L930 540 L930 590 L800 530 Z" fill="${t.fill2}"/>
       <rect x="510" y="560" width="110" height="60" rx="4" fill="${t.fill2}"/>
       <circle cx="680" cy="590" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="730" cy="590" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="730" cy="590" r="14" fill="#0F172A" stroke="none"/>
     </g>
     ${legs(t, [200, 440], 450, 690)}
     ${legs(t, [500, 770], 660, 690)}
@@ -186,7 +186,7 @@ const drawings = {
       <!-- control box -->
       <rect x="1040" y="460" width="100" height="160" rx="6" fill="${t.fill}"/>
       <rect x="1056" y="480" width="68" height="44" rx="3" fill="${t.fill2}"/>
-      <circle cx="1090" cy="565" r="12" fill="#EA580C" stroke="none"/>
+      <circle cx="1090" cy="565" r="12" fill="#0F172A" stroke="none"/>
     </g>
     ${legs(t, [240, 440, 640, 840, 960], 560, 690)}
     ${dimH(t, 130, 1070, 760, 'L 5 500 mm')}
@@ -205,7 +205,7 @@ const drawings = {
       <circle cx="560" cy="395" r="34" fill="${t.fill}"/>
       <rect x="370" y="480" width="150" height="80" rx="4" fill="${t.fill2}"/>
       <circle cx="600" cy="520" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="650" cy="520" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="650" cy="520" r="14" fill="#0F172A" stroke="none"/>
       <!-- output conveyor -->
       <rect x="790" y="430" width="270" height="28" rx="14" fill="${t.fill2}"/>
       ${[840, 900, 960, 1020].map((x) => `<path d="M${x - 22} 430 Q ${x} 400 ${x + 22} 430 Z" fill="${t.fill}"/>`).join('')}
@@ -226,7 +226,7 @@ const drawings = {
       <rect x="380" y="375" width="170" height="105" rx="6" fill="${t.fill2}"/>
       <path d="M400 450 L440 415 L480 430 L530 395" fill="none" stroke="${t.accent}" stroke-width="3"/>
       <circle cx="620" cy="410" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="670" cy="410" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="670" cy="410" r="14" fill="#0F172A" stroke="none"/>
       <!-- vacuum chamber door -->
       <rect x="380" y="510" width="350" height="110" rx="6" fill="${t.fill2}"/>
       <!-- linking & stuffing horn -->
@@ -255,7 +255,7 @@ const drawings = {
       <!-- control panel -->
       <rect x="345" y="490" width="160" height="80" rx="4" fill="${t.fill2}"/>
       <circle cx="560" cy="530" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="610" cy="530" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="610" cy="530" r="14" fill="#0F172A" stroke="none"/>
       <!-- output belt with pleated buns -->
       <rect x="750" y="460" width="290" height="28" rx="14" fill="${t.fill2}"/>
       ${[810, 880, 950, 1010].map((x) => `<path d="M${x - 24} 460 Q ${x} 422 ${x + 24} 460 Z" fill="${t.fill}"/>`).join('')}
@@ -281,7 +281,7 @@ const drawings = {
       <!-- control panel -->
       <rect x="460" y="510" width="130" height="75" rx="4" fill="${t.fill2}"/>
       <circle cx="645" cy="548" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="695" cy="548" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="695" cy="548" r="14" fill="#0F172A" stroke="none"/>
       <!-- discharge chute & cubes -->
       <path d="M840 420 L980 510 L980 555 L840 480 Z" fill="${t.fill2}"/>
       ${[890, 920, 950].map((x, i) => `<rect x="${x}" y="${480 + i * 16}" width="18" height="18" rx="2" fill="${t.fill}"/>`).join('')}
@@ -305,7 +305,7 @@ const drawings = {
       <!-- control panel -->
       <rect x="375" y="420" width="145" height="90" rx="4" fill="${t.fill2}"/>
       <circle cx="575" cy="465" r="14" fill="${t.accent}" stroke="none"/>
-      <circle cx="625" cy="465" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="625" cy="465" r="14" fill="#0F172A" stroke="none"/>
     </g>
     ${legs(t, [360, 720], 660, 690)}
     ${dimH(t, 290, 958, 760, 'L 1 280 mm')}
@@ -318,7 +318,7 @@ const drawings = {
       <rect x="420" y="230" width="360" height="200" rx="6" fill="${t.fill2}"/>
       <path d="M450 380 L520 320 L580 350 L660 280 L750 300" fill="none" stroke="${t.accent}" stroke-width="3"/>
       ${[460, 540, 620, 700].map((x) => `<circle cx="${x}" cy="500" r="22" fill="${t.fill}"/>`).join('')}
-      <circle cx="500" cy="600" r="30" fill="#EA580C" stroke="none"/>
+      <circle cx="500" cy="600" r="30" fill="#0F172A" stroke="none"/>
       <rect x="580" y="580" width="180" height="40" rx="4" fill="${t.fill2}"/>
       <line x1="820" y1="300" x2="840" y2="300"/><line x1="820" y1="580" x2="840" y2="580"/>
     </g>

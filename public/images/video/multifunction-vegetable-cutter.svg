@@ -27,7 +27,7 @@
       <path d="M800 470 L930 540 L930 590 L800 530 Z" fill="#334155"/>
       <rect x="510" y="560" width="110" height="60" rx="4" fill="#334155"/>
       <circle cx="680" cy="590" r="14" fill="#38BDF8" stroke="none"/>
-      <circle cx="730" cy="590" r="14" fill="#EA580C" stroke="none"/>
+      <circle cx="730" cy="590" r="14" fill="#0F172A" stroke="none"/>
     </g>
     <line x1="200" y1="450" x2="200" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="184" y="690" width="32" height="8" rx="2" fill="#94A3B8"/><line x1="440" y1="450" x2="440" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="424" y="690" width="32" height="8" rx="2" fill="#94A3B8"/>
     <line x1="500" y1="660" x2="500" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="484" y="690" width="32" height="8" rx="2" fill="#94A3B8"/><line x1="770" y1="660" x2="770" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="754" y="690" width="32" height="8" rx="2" fill="#94A3B8"/>
