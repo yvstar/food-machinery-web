@@ -1,0 +1,30 @@
+---
+import type { ProductImage } from '@/data/types';
+
+interface Props {
+  image: ProductImage;
+  /** eager for above-the-fold / LCP images */
+  eager?: boolean;
+  class?: string;
+  sizes?: string;
+}
+const { image, eager = false, class: className, sizes } = Astro.props;
+---
+
+<!--
+  4:3 locked frame. render = white-bg machine (contain + padding, never crop hopper/outlet);
+  photo = on-site shot (cover).
+-->
+<div class:list={['relative aspect-[4/3] w-full overflow-hidden bg-slate-50', className]}>
+  <img
+    src={image.src}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+    sizes={sizes}
+    class:list={['absolute inset-0 size-full', image.kind === 'render' ? 'object-contain p-5' : 'object-cover']}
+  />
+</div>

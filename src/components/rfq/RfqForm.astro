@@ -1,0 +1,177 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { products } from '@/data/products';
+import { rfqOptions, site } from '@/data/site';
+import type { Product } from '@/data/types';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  /** preselect a machine (PDP). Raw-material options then come from its applications. */
+  product?: Product;
+  id?: string;
+  compact?: boolean;
+}
+const { product, id = 'rfq', compact = false } = Astro.props;
+const t = useTranslations();
+const rawMaterials = product ? [...product.applications, 'Other'] : rfqOptions.rawMaterial;
+const uid = (name: string) => `${id}-${name}`;
+---
+
+<form
+  id={id}
+  class="card scroll-mt-28 p-5 sm:p-6 md:p-8"
+  novalidate
+  data-rfq
+  data-endpoint={site.rfqEndpoint}
+  data-catalog-msg={t('rfq.catalogPrefill')}
+>
+  <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2" data-rfq-fields>
+    <div>
+      <label for={uid('name')} class="field-label">{t('rfq.name')} <span class="text-cta-600" aria-hidden="true">*</span></label>
+      <input id={uid('name')} name="name" type="text" autocomplete="name" required class="field" />
+    </div>
+    <div>
+      <label for={uid('email')} class="field-label">{t('rfq.email')} <span class="text-cta-600" aria-hidden="true">*</span></label>
+      <input id={uid('email')} name="email" type="email" autocomplete="email" required class="field" />
+    </div>
+    <div>
+      <label for={uid('whatsapp')} class="field-label">{t('rfq.whatsapp')}</label>
+      <input id={uid('whatsapp')} name="whatsapp" type="tel" autocomplete="tel" class="field num" placeholder="+1 555 000 0000" />
+    </div>
+    <div>
+      <label for={uid('country')} class="field-label">{t('rfq.country')}</label>
+      <input id={uid('country')} name="country" type="text" autocomplete="country-name" class="field" />
+    </div>
+
+    {
+      !compact && (
+        <div class="sm:col-span-2">
+          <label for={uid('product')} class="field-label">{t('rfq.product')}</label>
+          <select id={uid('product')} name="product" class="field" data-product-select>
+            <option value="">{t('rfq.productAny')}</option>
+            {products.map((p) => (
+              <option value={p.slug} selected={product?.slug === p.slug}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )
+    }
+    {compact && product && <input type="hidden" name="product" value={product.slug} />}
+
+    <!-- Food-machinery specific qualifiers -->
+    <fieldset class="grid gap-x-4 gap-y-4 rounded-md border border-brand-100 bg-brand-50/50 p-4 sm:col-span-2 sm:grid-cols-3">
+      <legend class="px-1 text-xs font-semibold tracking-wide text-brand-700 uppercase">Project requirements</legend>
+      <div class="flex flex-col justify-between">
+        <label for={uid('capacity')} class="field-label">{t('rfq.capacity')} <span class="text-cta-600" aria-hidden="true">*</span></label>
+        <select id={uid('capacity')} name="capacity" required class="field num">
+          <option value="">{t('rfq.select')}</option>
+          {rfqOptions.capacity.map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+      <div class="flex flex-col justify-between">
+        <label for={uid('material')} class="field-label">{t('rfq.rawMaterial')} <span class="text-cta-600" aria-hidden="true">*</span></label>
+        <select id={uid('material')} name="rawMaterial" required class="field">
+          <option value="">{t('rfq.select')}</option>
+          {rawMaterials.map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+      <div class="flex flex-col justify-between">
+        <label for={uid('voltage')} class="field-label">{t('rfq.voltage')} <span class="text-cta-600" aria-hidden="true">*</span></label>
+        <select id={uid('voltage')} name="voltage" required class="field num">
+          <option value="">{t('rfq.select')}</option>
+          {rfqOptions.voltage.map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+    </fieldset>
+
+    <div class="sm:col-span-2">
+      <label for={uid('message')} class="field-label">{t('rfq.message')}</label>
+      <textarea id={uid('message')} name="message" rows={compact ? 3 : 4} class="field" placeholder={t('rfq.messagePlaceholder')}></textarea>
+    </div>
+  </div>
+
+  <p class="mt-4 hidden rounded-md bg-red-50 px-3 py-2 text-sm text-red-700" role="alert" data-rfq-error>{t('rfq.error')}</p>
+
+  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" data-rfq-actions>
+    <p class="flex items-start gap-2 text-xs leading-relaxed text-slate-500 sm:max-w-sm">
+      <Icon name="shield" size={16} class="mt-px text-emerald-600" />{t('rfq.privacy')}
+    </p>
+    <button type="submit" class="btn btn-cta w-full px-6 sm:w-auto" data-rfq-submit>
+      <Icon name="send" size={18} class="rtl:-scale-x-100" />
+      <span data-label>{t('rfq.submit')}</span>
+    </button>
+  </div>
+
+  <div class="hidden py-8 text-center" data-rfq-success role="status">
+    <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+      <Icon name="circle-check" size={30} />
+    </span>
+    <h3 class="mt-4 text-xl font-bold">{t('rfq.successTitle')}</h3>
+    <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">{t('rfq.successText')}</p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-rfq]').forEach((form) => {
+    const params = new URLSearchParams(location.search);
+    const productSel = form.querySelector<HTMLSelectElement>('[data-product-select]');
+    const slug = params.get('product');
+    if (productSel && slug && [...productSel.options].some((o) => o.value === slug)) productSel.value = slug;
+    const msg = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    const request = params.get('request');
+    if (msg && !msg.value) {
+      if (request === 'catalog') msg.value = form.dataset.catalogMsg ?? '';
+      if (request === 'video') msg.value = 'Please send me the working / trial-run video of this machine.';
+    }
+
+    const errorBox = form.querySelector<HTMLElement>('[data-rfq-error]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-rfq-submit]')!;
+
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) el.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]')];
+      let firstInvalid: HTMLElement | null = null;
+      for (const f of fields) {
+        const ok = f.checkValidity();
+        f.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !firstInvalid) firstInvalid = f;
+      }
+      if (firstInvalid) {
+        errorBox.classList.remove('hidden');
+        firstInvalid.focus();
+        return;
+      }
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.querySelector('[data-label]')!.textContent = 'Sending…';
+
+      const data = Object.fromEntries(new FormData(form));
+      const endpoint = form.dataset.endpoint;
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error(String(res.status));
+        } else {
+          // demo mode — no endpoint configured in src/data/site.ts
+          console.info('[RFQ demo]', data);
+          await new Promise((r) => setTimeout(r, 600));
+        }
+        form.querySelector('[data-rfq-fields]')?.classList.add('hidden');
+        form.querySelector('[data-rfq-actions]')?.classList.add('hidden');
+        form.querySelector('[data-rfq-success]')?.classList.remove('hidden');
+      } catch {
+        btn.disabled = false;
+        btn.querySelector('[data-label]')!.textContent = 'Send Inquiry';
+        errorBox.textContent = 'Sending failed — please email us directly.';
+        errorBox.classList.remove('hidden');
+      }
+    });
+  });
+</script>

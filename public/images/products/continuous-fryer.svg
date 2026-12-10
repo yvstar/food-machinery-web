@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Continuous Belt Fryer placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Continuous Belt Fryer</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Category: Snack &amp; Frying</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <!-- chimney -->
+      <rect x="560" y="170" width="70" height="110" fill="#E2E8F0"/>
+      <!-- hood -->
+      <path d="M180 430 L180 360 Q 600 220 1020 360 L1020 430 Z" fill="#FFFFFF"/>
+      <!-- oil pan -->
+      <path d="M180 430 L1020 430 L980 560 L220 560 Z" fill="#FFFFFF"/>
+      <path d="M220 470 Q 290 458 360 470 T 500 470 T 640 470 T 780 470 T 980 470" fill="none" stroke="#0284C7" stroke-width="2"/>
+      <!-- belts -->
+      <line x1="130" y1="455" x2="1070" y2="455" stroke-width="4" stroke-dasharray="14 8"/>
+      <line x1="230" y1="500" x2="970" y2="500" stroke-width="4" stroke-dasharray="14 8"/>
+      <!-- control box -->
+      <rect x="1040" y="460" width="100" height="160" rx="6" fill="#FFFFFF"/>
+      <rect x="1056" y="480" width="68" height="44" rx="3" fill="#E2E8F0"/>
+      <circle cx="1090" cy="565" r="12" fill="#EA580C" stroke="none"/>
+    </g>
+    <line x1="240" y1="560" x2="240" y2="690" stroke="#334155" stroke-width="5"/><rect x="224" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="440" y1="560" x2="440" y2="690" stroke="#334155" stroke-width="5"/><rect x="424" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="640" y1="560" x2="640" y2="690" stroke="#334155" stroke-width="5"/><rect x="624" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="840" y1="560" x2="840" y2="690" stroke="#334155" stroke-width="5"/><rect x="824" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="960" y1="560" x2="960" y2="690" stroke="#334155" stroke-width="5"/><rect x="944" y="690" width="32" height="8" rx="2" fill="#334155"/>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="130" y1="760" x2="1070" y2="760"/>
+    <line x1="130" y1="748" x2="130" y2="772"/>
+    <line x1="1070" y1="748" x2="1070" y2="772"/>
+    <path d="M144 753 L130 760 L144 767"/>
+    <path d="M1056 753 L1070 760 L1056 767"/>
+  </g>
+  <rect x="530" y="744" width="140" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="600" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">L 5 500 mm</text>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="90" y1="170" x2="90" y2="698"/>
+    <line x1="78" y1="170" x2="102" y2="170"/>
+    <line x1="78" y1="698" x2="102" y2="698"/>
+    <path d="M83 184 L90 170 L97 184"/>
+    <path d="M83 684 L90 698 L97 684"/>
+  </g>
+  <g transform="translate(90 434) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#F8FAFC"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">H 2 400 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/products/continuous-fryer.svg</text>
+  </g>
+</svg>

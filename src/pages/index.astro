@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProductCard from '@/components/product/ProductCard.astro';
+import CaseCard from '@/components/home/CaseCard.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+import RfqForm from '@/components/rfq/RfqForm.astro';
+import { site, hero, trustStats, advantages } from '@/data/site';
+import { categories } from '@/data/categories';
+import { products } from '@/data/products';
+import { cases } from '@/data/cases';
+import { globalFaqs } from '@/data/faqs';
+import { useTranslations } from '@/i18n/ui';
+import { organizationJsonLd, faqJsonLd } from '@/lib/jsonld';
+
+const t = useTranslations();
+const featuredProducts = products.filter((p) => p.featured).slice(0, 3);
+const categoryCounts = new Map(categories.map((c) => [c.id, products.filter((p) => p.category === c.id).length]));
+const jsonLd = [organizationJsonLd(Astro.site!), faqJsonLd(globalFaqs)];
+---
+
+<BaseLayout title={`${site.name} — Hygienic SUS304 Food Processing Equipment`} jsonLd={jsonLd}>
+  <!-- Hero Section -->
+  <section class="border-b border-slate-200 bg-white py-14 md:py-20">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">{hero.eyebrow}</p>
+        <h1 class="mt-3 text-4xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          {hero.title}
+        </h1>
+        <p class="lead mt-5">{hero.subtitle}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#rfq" class="btn btn-cta px-6 py-3">
+            {t('cta.quoteLayout')}
+            <Icon name="arrow-right" size={18} class="rtl:rotate-180" />
+          </a>
+          <a href={site.catalogUrl} class="btn btn-outline px-5 py-3">
+            <Icon name="download" size={18} />
+            {t('cta.catalog')}
+          </a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-6 text-sm text-slate-600">
+          {
+            hero.badges.map((b) => (
+              <li class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                <Icon name="circle-check" size={16} class="text-brand-600" />
+                {b}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-50">
+            <img
+              src={hero.image.src}
+              alt={hero.image.alt}
+              width={hero.image.width}
+              height={hero.image.height}
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="absolute inset-0 size-full object-contain p-3 sm:p-5"
+            />
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <Icon name="badge" size={16} class="text-brand-600" />
+              SUS304 / SUS316 Food Contact
+            </span>
+            <span class="num font-medium text-slate-500">100–2,000 kg/h · 220V/380V/440V</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Brand Anchor: Trust Stats -->
+  <section class="bg-navy-900 py-10 text-white" aria-label="Company highlights">
+    <div class="container-x grid grid-cols-2 gap-6 md:grid-cols-4 lg:gap-8">
+      {
+        trustStats.map((stat) => (
+          <div class="border-s-2 border-brand-600 ps-4">
+            <p class="num text-3xl font-extrabold tracking-tight text-white md:text-4xl">{stat.value}</p>
+            <p class="mt-1 text-sm text-slate-300">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Processing Categories -->
+  <section id="solutions" class="section bg-white">
+    <div class="container-x">
+      <SectionHeading eyebrow="Solutions" title={t('home.categoriesTitle')} lead={t('home.categoriesLead')} />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {
+          categories.map((cat) => (
+            <a href={`/products?category=${cat.id}`} class="card group flex flex-col p-6 transition-colors hover:border-brand-600">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                  <Icon name="factory" size={20} />
+                </span>
+                <span class="num rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                  {(() => {
+                    const n = categoryCounts.get(cat.id) ?? 0;
+                    return `${n} ${n === 1 ? 'machine' : t('products.results')}`;
+                  })()}
+                </span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 group-hover:text-brand-700">{cat.name}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{cat.description}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
+                {t('common.learnMore')}
+                <Icon name="arrow-right" size={16} class="rtl:rotate-180" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Machines -->
+  <section class="section border-y border-slate-200 bg-slate-50">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <SectionHeading eyebrow="Equipment" title={t('home.featuredTitle')} lead={t('home.featuredLead')} />
+        <a href="/products" class="btn btn-outline shrink-0 self-start md:self-auto">
+          {t('cta.allProducts')} ({products.length})
+          <Icon name="arrow-right" size={16} class="rtl:rotate-180" />
+        </a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {featuredProducts.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Advantages -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <SectionHeading eyebrow="Engineering" title={t('home.whyTitle')} />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {
+          advantages.map((a) => (
+            <div class="card p-6">
+              <span class="inline-flex size-11 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                <Icon name={a.icon} size={22} />
+              </span>
+              <h3 class="mt-4 text-base font-bold text-slate-900">{a.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{a.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Cases -->
+  <section id="cases" class="section border-y border-slate-200 bg-slate-50">
+    <div class="container-x">
+      <SectionHeading eyebrow="Case studies" title={t('home.casesTitle')} lead={t('home.casesLead')} />
+      <div class="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
+        {cases.map((c) => <CaseCard item={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section bg-white">
+    <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <SectionHeading eyebrow="FAQ" title={t('home.faqTitle')} lead="Common questions about customisation, plant layouts, lead times and after-sales support." />
+        <a href="/contact#rfq" class="btn btn-outline mt-6">{t('cta.quote')}</a>
+      </div>
+      <div class="lg:col-span-8">
+        <FaqList items={globalFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <!-- RFQ Section -->
+  <section class="section border-t border-slate-200 bg-slate-50">
+    <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Request a quote" title={t('home.rfqTitle')} lead={t('home.rfqLead')} />
+        <ul class="mt-8 space-y-4 text-sm text-slate-700">
+          <li class="flex items-start gap-3">
+            <Icon name="circle-check" size={18} class="mt-0.5 text-brand-600" />
+            <span>Free 2D workshop layout within 3 working days</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="circle-check" size={18} class="mt-0.5 text-brand-600" />
+            <span>Custom voltage (220V / 380V / 440V, 50/60Hz) and tooling</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="circle-check" size={18} class="mt-0.5 text-brand-600" />
+            <span>Factory trial-run video with your raw material before shipment</span>
+          </li>
+        </ul>
+        <div class="mt-8 rounded-lg border border-slate-200 bg-white p-5">
+          <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Direct engineering desk</p>
+          <div class="mt-3 space-y-2 text-sm">
+            <a href={`mailto:${site.email}`} class="flex items-center gap-2 font-medium text-slate-800 hover:text-brand-700">
+              <Icon name="mail" size={16} class="text-brand-600" />
+              {site.email}
+            </a>
+            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" class="flex items-center gap-2 font-medium text-slate-800 hover:text-brand-700">
+              <Icon name="whatsapp" size={16} class="text-emerald-600" />
+              <span class="num">{site.phone}</span> ({t('cta.whatsapp')})
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <RfqForm id="rfq" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

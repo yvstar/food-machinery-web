@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 0 1600 900" width="1600" height="900" role="img" aria-label="Vacuum Sausage Stuffer — Working Video placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="-200" width="1600" height="900" fill="#0F172A"/>
+  <rect x="-200" width="1600" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#F8FAFC">Vacuum Sausage Stuffer — Working Video</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#94A3B8">Video poster placeholder · 16:9 · replace with real trial-run frame</text>
+  </g>
+  
+    <g stroke="#94A3B8" stroke-width="3" stroke-linejoin="round">
+      <!-- conical meat hopper -->
+      <path d="M350 170 L690 170 L640 340 L400 340 Z" fill="#1E293B"/>
+      <ellipse cx="520" cy="170" rx="170" ry="18" fill="#334155"/>
+      <!-- stainless cabinet -->
+      <rect x="340" y="340" width="440" height="320" rx="8" fill="#1E293B"/>
+      <!-- HMI & control panel -->
+      <rect x="380" y="375" width="170" height="105" rx="6" fill="#334155"/>
+      <path d="M400 450 L440 415 L480 430 L530 395" fill="none" stroke="#38BDF8" stroke-width="3"/>
+      <circle cx="620" cy="410" r="14" fill="#38BDF8" stroke="none"/>
+      <circle cx="670" cy="410" r="14" fill="#EA580C" stroke="none"/>
+      <!-- vacuum chamber door -->
+      <rect x="380" y="510" width="350" height="110" rx="6" fill="#334155"/>
+      <!-- linking & stuffing horn -->
+      <rect x="780" y="385" width="75" height="60" rx="6" fill="#334155"/>
+      <path d="M855 405 L1010 411 L1010 419 L855 425 Z" fill="#1E293B"/>
+      <!-- sausage links -->
+      <rect x="890" y="438" width="34" height="16" rx="8" fill="#334155"/><rect x="935" y="438" width="34" height="16" rx="8" fill="#334155"/><rect x="980" y="438" width="34" height="16" rx="8" fill="#334155"/>
+    </g>
+    <line x1="370" y1="660" x2="370" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="354" y="690" width="32" height="8" rx="2" fill="#94A3B8"/><line x1="750" y1="660" x2="750" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="734" y="690" width="32" height="8" rx="2" fill="#94A3B8"/>
+    <g stroke="#38BDF8" stroke-width="2" fill="none">
+    <line x1="340" y1="760" x2="1010" y2="760"/>
+    <line x1="340" y1="748" x2="340" y2="772"/>
+    <line x1="1010" y1="748" x2="1010" y2="772"/>
+    <path d="M354 753 L340 760 L354 767"/>
+    <path d="M996 753 L1010 760 L996 767"/>
+  </g>
+  <rect x="605" y="744" width="140" height="32" rx="4" fill="#0F172A"/>
+  <text x="675" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#38BDF8" font-weight="600">L 1 380 mm</text>
+    <g stroke="#38BDF8" stroke-width="2" fill="none">
+    <line x1="260" y1="152" x2="260" y2="698"/>
+    <line x1="248" y1="152" x2="272" y2="152"/>
+    <line x1="248" y1="698" x2="272" y2="698"/>
+    <path d="M253 166 L260 152 L267 166"/>
+    <path d="M253 684 L260 698 L267 684"/>
+  </g>
+  <g transform="translate(260 425) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#0F172A"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#38BDF8" font-weight="600">H 1 950 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#94A3B8">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#0F172A" stroke="#1E293B"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 16:9 · 1600×900</text>
+    <text x="48" y="865">/images/video/vacuum-sausage-stuffer.svg</text>
+  </g>
+</svg>

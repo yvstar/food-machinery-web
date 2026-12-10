@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Industrial Pork &amp; Beef Grinder placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Industrial Pork &amp; Beef Grinder</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Category: Meat Processing</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <!-- large top hopper -->
+      <path d="M300 200 L720 200 L660 350 L360 350 Z" fill="#FFFFFF"/>
+      <rect x="290" y="185" width="440" height="18" rx="4" fill="#E2E8F0"/>
+      <!-- main stainless body -->
+      <rect x="330" y="350" width="420" height="310" rx="8" fill="#FFFFFF"/>
+      <!-- screw barrel & locking ring -->
+      <rect x="750" y="375" width="170" height="110" rx="6" fill="#E2E8F0"/>
+      <rect x="920" y="365" width="38" height="130" rx="4" fill="#FFFFFF"/>
+      <!-- plate holes -->
+      <circle cx="940" cy="395" r="5" fill="#334155" stroke="none"/><circle cx="940" cy="430" r="5" fill="#334155" stroke="none"/><circle cx="940" cy="465" r="5" fill="#334155" stroke="none"/>
+      <!-- control panel -->
+      <rect x="375" y="420" width="145" height="90" rx="4" fill="#E2E8F0"/>
+      <circle cx="575" cy="465" r="14" fill="#0284C7" stroke="none"/>
+      <circle cx="625" cy="465" r="14" fill="#EA580C" stroke="none"/>
+    </g>
+    <line x1="360" y1="660" x2="360" y2="690" stroke="#334155" stroke-width="5"/><rect x="344" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="720" y1="660" x2="720" y2="690" stroke="#334155" stroke-width="5"/><rect x="704" y="690" width="32" height="8" rx="2" fill="#334155"/>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="290" y1="760" x2="958" y2="760"/>
+    <line x1="290" y1="748" x2="290" y2="772"/>
+    <line x1="958" y1="748" x2="958" y2="772"/>
+    <path d="M304 753 L290 760 L304 767"/>
+    <path d="M944 753 L958 760 L944 767"/>
+  </g>
+  <rect x="554" y="744" width="140" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="624" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">L 1 280 mm</text>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="1020" y1="185" x2="1020" y2="698"/>
+    <line x1="1008" y1="185" x2="1032" y2="185"/>
+    <line x1="1008" y1="698" x2="1032" y2="698"/>
+    <path d="M1013 199 L1020 185 L1027 199"/>
+    <path d="M1013 684 L1020 698 L1027 684"/>
+  </g>
+  <g transform="translate(1020 441.5) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#F8FAFC"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">H 1 250 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/products/meat-grinder.svg</text>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+---
+/**
+ * Single entry point for all icons (Lucide, stroke-width 1.75).
+ * Data files reference icons by key; add new keys to the map below.
+ */
+import {
+  Droplets,
+  Scissors,
+  Gauge,
+  ShieldCheck,
+  Wrench,
+  Thermometer,
+  Zap,
+  Rows3,
+  Cpu,
+  Sparkles,
+  Timer,
+  Layers,
+  Menu,
+  X,
+  Globe,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Play,
+  Download,
+  Phone,
+  Mail,
+  MapPin,
+  MessageCircle,
+  CircleCheck,
+  Factory,
+  BadgeCheck,
+  Ruler,
+  Plug,
+  Weight,
+  Package,
+  Send,
+  Clock,
+  SlidersHorizontal,
+  Info,
+  Check,
+} from '@lucide/astro';
+
+const icons = {
+  droplets: Droplets,
+  scissors: Scissors,
+  gauge: Gauge,
+  shield: ShieldCheck,
+  wrench: Wrench,
+  thermometer: Thermometer,
+  zap: Zap,
+  conveyor: Rows3,
+  cpu: Cpu,
+  sparkles: Sparkles,
+  timer: Timer,
+  layers: Layers,
+  menu: Menu,
+  x: X,
+  globe: Globe,
+  'chevron-down': ChevronDown,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
+  'arrow-right': ArrowRight,
+  play: Play,
+  download: Download,
+  phone: Phone,
+  mail: Mail,
+  'map-pin': MapPin,
+  whatsapp: MessageCircle,
+  'circle-check': CircleCheck,
+  factory: Factory,
+  badge: BadgeCheck,
+  ruler: Ruler,
+  plug: Plug,
+  weight: Weight,
+  package: Package,
+  send: Send,
+  clock: Clock,
+  sliders: SlidersHorizontal,
+  info: Info,
+  check: Check,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 20, class: className, label } = Astro.props;
+const Cmp = icons[name];
+---
+
+<Cmp
+  size={size}
+  stroke-width={1.75}
+  class:list={['shrink-0', className]}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+/>

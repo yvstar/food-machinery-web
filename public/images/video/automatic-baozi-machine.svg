@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 0 1600 900" width="1600" height="900" role="img" aria-label="Automatic Baozi Machine — Working Video placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="-200" width="1600" height="900" fill="#0F172A"/>
+  <rect x="-200" width="1600" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#F8FAFC">Automatic Baozi Machine — Working Video</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#94A3B8">Video poster placeholder · 16:9 · replace with real trial-run frame</text>
+  </g>
+  
+    <g stroke="#94A3B8" stroke-width="3" stroke-linejoin="round">
+      <!-- dough & filling hoppers -->
+      <path d="M350 185 L510 185 L485 305 L375 305 Z" fill="#1E293B"/>
+      <path d="M565 205 L705 205 L680 305 L590 305 Z" fill="#1E293B"/>
+      <text x="430" y="255" text-anchor="middle" font-size="16" font-family="Inter, Arial, sans-serif" fill="#94A3B8" stroke="none">DOUGH</text>
+      <text x="635" y="265" text-anchor="middle" font-size="16" font-family="Inter, Arial, sans-serif" fill="#94A3B8" stroke="none">FILLING</text>
+      <!-- main cabinet -->
+      <rect x="310" y="305" width="440" height="355" rx="8" fill="#1E293B"/>
+      <!-- pleating shutter head -->
+      <circle cx="530" cy="395" r="56" fill="#334155"/>
+      <circle cx="530" cy="395" r="24" fill="#1E293B"/>
+      <line x1="530" y1="395" x2="580" y2="395" stroke-width="2"/><line x1="530" y1="395" x2="565.3553390593274" y2="430.3553390593274" stroke-width="2"/><line x1="530" y1="395" x2="530" y2="445" stroke-width="2"/><line x1="530" y1="395" x2="494.6446609406726" y2="430.3553390593274" stroke-width="2"/><line x1="530" y1="395" x2="480" y2="395" stroke-width="2"/><line x1="530" y1="395" x2="494.6446609406726" y2="359.6446609406726" stroke-width="2"/><line x1="530" y1="395" x2="530" y2="345" stroke-width="2"/><line x1="530" y1="395" x2="565.3553390593273" y2="359.6446609406726" stroke-width="2"/>
+      <!-- control panel -->
+      <rect x="345" y="490" width="160" height="80" rx="4" fill="#334155"/>
+      <circle cx="560" cy="530" r="14" fill="#38BDF8" stroke="none"/>
+      <circle cx="610" cy="530" r="14" fill="#EA580C" stroke="none"/>
+      <!-- output belt with pleated buns -->
+      <rect x="750" y="460" width="290" height="28" rx="14" fill="#334155"/>
+      <path d="M786 460 Q 810 422 834 460 Z" fill="#1E293B"/><path d="M856 460 Q 880 422 904 460 Z" fill="#1E293B"/><path d="M926 460 Q 950 422 974 460 Z" fill="#1E293B"/><path d="M986 460 Q 1010 422 1034 460 Z" fill="#1E293B"/>
+    </g>
+    <line x1="340" y1="660" x2="340" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="324" y="690" width="32" height="8" rx="2" fill="#94A3B8"/><line x1="720" y1="660" x2="720" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="704" y="690" width="32" height="8" rx="2" fill="#94A3B8"/>
+    <line x1="1015" y1="488" x2="1015" y2="690" stroke="#94A3B8" stroke-width="5"/><rect x="999" y="690" width="32" height="8" rx="2" fill="#94A3B8"/>
+    <g stroke="#38BDF8" stroke-width="2" fill="none">
+    <line x1="310" y1="760" x2="1040" y2="760"/>
+    <line x1="310" y1="748" x2="310" y2="772"/>
+    <line x1="1040" y1="748" x2="1040" y2="772"/>
+    <path d="M324 753 L310 760 L324 767"/>
+    <path d="M1026 753 L1040 760 L1026 767"/>
+  </g>
+  <rect x="605" y="744" width="140" height="32" rx="4" fill="#0F172A"/>
+  <text x="675" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#38BDF8" font-weight="600">L 1 480 mm</text>
+    <g stroke="#38BDF8" stroke-width="2" fill="none">
+    <line x1="230" y1="185" x2="230" y2="698"/>
+    <line x1="218" y1="185" x2="242" y2="185"/>
+    <line x1="218" y1="698" x2="242" y2="698"/>
+    <path d="M223 199 L230 185 L237 199"/>
+    <path d="M223 684 L230 698 L237 684"/>
+  </g>
+  <g transform="translate(230 441.5) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#0F172A"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#38BDF8" font-weight="600">H 1 750 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#94A3B8">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#0F172A" stroke="#1E293B"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 16:9 · 1600×900</text>
+    <text x="48" y="865">/images/video/automatic-baozi-machine.svg</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Multifunctional Vegetable Cutter placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Multifunctional Vegetable Cutter</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Category: Fruit &amp; Vegetable Processing</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <!-- feeding belt -->
+      <path d="M170 420 L470 420 L470 450 L170 450 Z" fill="#E2E8F0"/>
+      <circle cx="185" cy="435" r="15" fill="#FFFFFF"/>
+      <circle cx="455" cy="435" r="15" fill="#FFFFFF"/>
+      <!-- body -->
+      <rect x="470" y="330" width="330" height="330" rx="8" fill="#FFFFFF"/>
+      <!-- round head -->
+      <circle cx="635" cy="290" r="110" fill="#FFFFFF"/>
+      <circle cx="635" cy="290" r="70" fill="#E2E8F0"/>
+      <circle cx="635" cy="290" r="10" fill="#334155"/>
+      <line x1="635" y1="290" x2="697" y2="290" stroke-width="2"/><line x1="635" y1="290" x2="666" y2="343.6935750346352" stroke-width="2"/><line x1="635" y1="290" x2="604" y2="343.6935750346352" stroke-width="2"/><line x1="635" y1="290" x2="573" y2="290" stroke-width="2"/><line x1="635" y1="290" x2="604" y2="236.3064249653648" stroke-width="2"/><line x1="635" y1="290" x2="666" y2="236.3064249653648" stroke-width="2"/>
+      <!-- outlet -->
+      <path d="M800 470 L930 540 L930 590 L800 530 Z" fill="#E2E8F0"/>
+      <rect x="510" y="560" width="110" height="60" rx="4" fill="#E2E8F0"/>
+      <circle cx="680" cy="590" r="14" fill="#0284C7" stroke="none"/>
+      <circle cx="730" cy="590" r="14" fill="#EA580C" stroke="none"/>
+    </g>
+    <line x1="200" y1="450" x2="200" y2="690" stroke="#334155" stroke-width="5"/><rect x="184" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="440" y1="450" x2="440" y2="690" stroke="#334155" stroke-width="5"/><rect x="424" y="690" width="32" height="8" rx="2" fill="#334155"/>
+    <line x1="500" y1="660" x2="500" y2="690" stroke="#334155" stroke-width="5"/><rect x="484" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="770" y1="660" x2="770" y2="690" stroke="#334155" stroke-width="5"/><rect x="754" y="690" width="32" height="8" rx="2" fill="#334155"/>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="170" y1="760" x2="930" y2="760"/>
+    <line x1="170" y1="748" x2="170" y2="772"/>
+    <line x1="930" y1="748" x2="930" y2="772"/>
+    <path d="M184 753 L170 760 L184 767"/>
+    <path d="M916 753 L930 760 L916 767"/>
+  </g>
+  <rect x="480" y="744" width="140" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="550" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">L 1 150 mm</text>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="1010" y1="180" x2="1010" y2="698"/>
+    <line x1="998" y1="180" x2="1022" y2="180"/>
+    <line x1="998" y1="698" x2="1022" y2="698"/>
+    <path d="M1003 194 L1010 180 L1017 194"/>
+    <path d="M1003 684 L1010 698 L1017 684"/>
+  </g>
+  <g transform="translate(1010 439) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#F8FAFC"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">H 1 250 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/products/vegetable-cutter.svg</text>
+  </g>
+</svg>

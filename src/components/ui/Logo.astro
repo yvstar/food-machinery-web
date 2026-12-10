@@ -1,0 +1,18 @@
+---
+import { site } from '@/data/site';
+interface Props {
+  inverted?: boolean;
+}
+const { inverted = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <svg viewBox="0 0 32 32" class="size-9 shrink-0" aria-hidden="true">
+    <rect width="32" height="32" rx="6" fill={inverted ? '#0284C7' : '#0B1F3A'}></rect>
+    <path d="M9 22V10h3.2l7.6 7.4V10H23v12h-3.2l-7.6-7.4V22z" fill={inverted ? '#FFFFFF' : '#38BDF8'}></path>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class:list={['text-base font-extrabold tracking-tight', inverted ? 'text-white' : 'text-slate-900']}>{site.shortName}</span>
+    <span class:list={['mt-1 text-[11px] font-medium tracking-wide uppercase', inverted ? 'text-slate-400' : 'text-slate-500']}>Food Machinery</span>
+  </span>
+</span>

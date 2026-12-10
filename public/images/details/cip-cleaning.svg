@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Detail: Hygienic Wash-down placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Detail: Hygienic Wash-down</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Component close-up placeholder</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <path d="M300 300 L900 300 L860 600 L340 600 Z" fill="#FFFFFF"/>
+      <path d="M560 600 L600 650 L640 600" fill="#E2E8F0"/>
+      <line x1="600" y1="650" x2="600" y2="690"/>
+      <rect x="575" y="690" width="50" height="22" rx="4" fill="#E2E8F0"/>
+      <line x1="280" y1="230" x2="920" y2="230" stroke-width="6"/>
+      <path d="M360 236 L360 256" stroke-width="6"/><path d="M330 330 L360 262 L390 330" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 6"/><path d="M480 236 L480 256" stroke-width="6"/><path d="M450 330 L480 262 L510 330" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 6"/><path d="M600 236 L600 256" stroke-width="6"/><path d="M570 330 L600 262 L630 330" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 6"/><path d="M720 236 L720 256" stroke-width="6"/><path d="M690 330 L720 262 L750 330" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 6"/><path d="M840 236 L840 256" stroke-width="6"/><path d="M810 330 L840 262 L870 330" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <text x="600" y="780" text-anchor="middle" font-size="22" font-family="Inter, Arial, sans-serif" fill="#64748B">SLOPED TANK · FULL DRAIN · NO DEAD CORNERS</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/details/cip-cleaning.svg</text>
+  </g>
+</svg>

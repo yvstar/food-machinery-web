@@ -1,0 +1,69 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { MachineModel } from '@/data/types';
+import {
+  formatCapacity,
+  formatCapacityImperial,
+  formatDimensions,
+  formatDimensionsImperial,
+  formatPower,
+  formatPowerImperial,
+  formatWeight,
+  formatWeightImperial,
+} from '@/lib/format';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  models: MachineModel[];
+  caption: string;
+}
+const { models, caption } = Astro.props;
+const t = useTranslations();
+
+type Row = { label: string; values: { main: string; sub?: string | null }[] };
+const rows: Row[] = [
+  { label: t('spec.capacity'), values: models.map((m) => ({ main: formatCapacity(m.capacity), sub: formatCapacityImperial(m.capacity) })) },
+  { label: t('spec.power'), values: models.map((m) => ({ main: formatPower(m.powerKw), sub: formatPowerImperial(m.powerKw) })) },
+  { label: t('spec.voltage'), values: models.map((m) => ({ main: m.voltage })) },
+  { label: t('spec.material'), values: models.map((m) => ({ main: m.material })) },
+  { label: t('spec.dimensions'), values: models.map((m) => ({ main: formatDimensions(m.dimensions), sub: formatDimensionsImperial(m.dimensions) })) },
+  { label: t('spec.weight'), values: models.map((m) => ({ main: formatWeight(m.weightKg), sub: formatWeightImperial(m.weightKg) })) },
+];
+const extraKeys = [...new Set(models.flatMap((m) => Object.keys(m.extra ?? {})))];
+for (const k of extraKeys) rows.push({ label: k, values: models.map((m) => ({ main: m.extra?.[k] ?? '—' })) });
+---
+
+<div class="card overflow-hidden">
+  <p class="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-500 md:hidden">
+    <Icon name="arrow-right" size={14} class="rtl:rotate-180" />{t('pdp.scrollHint')}
+  </p>
+  <!-- overflow-x-auto: table never squeezes on mobile; first column stays sticky -->
+  <div class="overflow-x-auto">
+    <table class="num w-full min-w-[40rem] border-collapse text-start text-sm">
+      <caption class="sr-only">{caption}</caption>
+      <thead>
+        <tr class="bg-navy-900 text-white">
+          <th scope="col" class="sticky start-0 z-10 min-w-36 bg-navy-900 px-4 py-3.5 text-start font-semibold md:min-w-48">{t('spec.model')}</th>
+          {models.map((m) => <th scope="col" class="min-w-44 px-4 py-3.5 text-start text-base font-bold">{m.model}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r, i) => (
+            <tr class:list={['border-t border-slate-200', i % 2 === 1 ? 'bg-slate-50' : 'bg-white']}>
+              <th scope="row" class:list={['sticky start-0 z-10 px-4 py-3 text-start align-top font-medium text-slate-600', i % 2 === 1 ? 'bg-slate-50' : 'bg-white']}>
+                {r.label}
+              </th>
+              {r.values.map((v) => (
+                <td class="px-4 py-3 align-top text-slate-900">
+                  <span class="font-semibold">{v.main}</span>
+                  {v.sub && <span class="mt-0.5 block text-xs text-slate-500">({v.sub})</span>}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

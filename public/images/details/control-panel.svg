@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Detail: Control Cabinet placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Detail: Control Cabinet</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Component close-up placeholder</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <rect x="380" y="190" width="440" height="500" rx="10" fill="#FFFFFF"/>
+      <rect x="420" y="230" width="360" height="200" rx="6" fill="#E2E8F0"/>
+      <path d="M450 380 L520 320 L580 350 L660 280 L750 300" fill="none" stroke="#0284C7" stroke-width="3"/>
+      <circle cx="460" cy="500" r="22" fill="#FFFFFF"/><circle cx="540" cy="500" r="22" fill="#FFFFFF"/><circle cx="620" cy="500" r="22" fill="#FFFFFF"/><circle cx="700" cy="500" r="22" fill="#FFFFFF"/>
+      <circle cx="500" cy="600" r="30" fill="#EA580C" stroke="none"/>
+      <rect x="580" y="580" width="180" height="40" rx="4" fill="#E2E8F0"/>
+      <line x1="820" y1="300" x2="840" y2="300"/><line x1="820" y1="580" x2="840" y2="580"/>
+    </g>
+    <text x="600" y="740" text-anchor="middle" font-size="22" font-family="Inter, Arial, sans-serif" fill="#64748B">IP65 STAINLESS CONTROL CABINET · HMI + VFD</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/details/control-panel.svg</text>
+  </g>
+</svg>

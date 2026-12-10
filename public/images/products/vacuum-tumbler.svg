@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Vacuum Meat Tumbler placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Vacuum Meat Tumbler</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Category: Meat Processing</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <rect x="300" y="560" width="560" height="40" rx="4" fill="#E2E8F0"/>
+      <path d="M380 560 L450 420 M780 560 L710 420" fill="none" stroke-width="6"/>
+      <g transform="rotate(-12 580 380)">
+        <rect x="370" y="250" width="420" height="260" rx="130" fill="#FFFFFF"/>
+        <ellipse cx="790" cy="380" rx="40" ry="128" fill="#E2E8F0"/>
+        <ellipse cx="790" cy="380" rx="18" ry="60" fill="none"/>
+        <line x1="440" y1="270" x2="440" y2="490" stroke="#E2E8F0"/>
+        <line x1="560" y1="252" x2="560" y2="508" stroke="#E2E8F0"/>
+        <line x1="680" y1="256" x2="680" y2="504" stroke="#E2E8F0"/>
+      </g>
+      <!-- control box -->
+      <rect x="880" y="380" width="140" height="220" rx="6" fill="#FFFFFF"/>
+      <rect x="900" y="405" width="100" height="70" rx="4" fill="#E2E8F0"/>
+      <circle cx="925" cy="510" r="11" fill="#0284C7" stroke="none"/>
+      <circle cx="975" cy="510" r="11" fill="#EA580C" stroke="none"/>
+      <!-- vacuum pump -->
+      <rect x="170" y="500" width="120" height="100" rx="8" fill="#FFFFFF"/>
+      <circle cx="230" cy="550" r="28" fill="none"/>
+      <path d="M290 540 Q 340 540 380 500" fill="none" stroke-dasharray="6 6"/>
+    </g>
+    <line x1="320" y1="600" x2="320" y2="690" stroke="#334155" stroke-width="5"/><rect x="304" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="840" y1="600" x2="840" y2="690" stroke="#334155" stroke-width="5"/><rect x="824" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="900" y1="600" x2="900" y2="690" stroke="#334155" stroke-width="5"/><rect x="884" y="690" width="32" height="8" rx="2" fill="#334155"/><line x1="1000" y1="600" x2="1000" y2="690" stroke="#334155" stroke-width="5"/><rect x="984" y="690" width="32" height="8" rx="2" fill="#334155"/>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="170" y1="760" x2="1020" y2="760"/>
+    <line x1="170" y1="748" x2="170" y2="772"/>
+    <line x1="1020" y1="748" x2="1020" y2="772"/>
+    <path d="M184 753 L170 760 L184 767"/>
+    <path d="M1006 753 L1020 760 L1006 767"/>
+  </g>
+  <rect x="525" y="744" width="140" height="32" rx="4" fill="#F8FAFC"/>
+  <text x="595" y="766" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">L 1 800 mm</text>
+    <g stroke="#0284C7" stroke-width="2" fill="none">
+    <line x1="1090" y1="215" x2="1090" y2="698"/>
+    <line x1="1078" y1="215" x2="1102" y2="215"/>
+    <line x1="1078" y1="698" x2="1102" y2="698"/>
+    <path d="M1083 229 L1090 215 L1097 229"/>
+    <path d="M1083 684 L1090 698 L1097 684"/>
+  </g>
+  <g transform="translate(1090 456.5) rotate(-90)">
+    <rect x="-50" y="-16" width="100" height="32" rx="4" fill="#F8FAFC"/>
+    <text x="0" y="6" text-anchor="middle" font-size="18" font-family="Inter, Arial, sans-serif" fill="#0284C7" font-weight="600">H 1 500 mm</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/products/vacuum-tumbler.svg</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Detail: Cutting Head / Mould placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" width="1200" height="900" fill="#F8FAFC"/>
+  <rect x="0" width="1200" height="900" fill="url(#grid)" opacity="0.6"/>
+  <g>
+    <text x="48" y="70" font-size="28" font-weight="700" font-family="Inter, Arial, sans-serif" fill="#0F172A">Detail: Cutting Head / Mould</text>
+    <text x="48" y="104" font-size="18" font-family="Inter, Arial, sans-serif" fill="#64748B">Component close-up placeholder</text>
+  </g>
+  
+    <g stroke="#334155" stroke-width="3" stroke-linejoin="round">
+      <circle cx="600" cy="430" r="230" fill="#FFFFFF"/>
+      <circle cx="600" cy="430" r="160" fill="#E2E8F0"/>
+      <path d="M640 430 L750.18142536515 468.34761368445106" stroke-width="5"/><path d="M628.2842712474619 458.2842712474619 L679.0784466053615 563.3101619625563" stroke-width="5"/><path d="M600 470 L561.6523863155489 580.18142536515" stroke-width="5"/><path d="M571.7157287525381 458.2842712474619 L466.6898380374437 509.07844660536153" stroke-width="5"/><path d="M560 430 L449.81857463485005 391.65238631554894" stroke-width="5"/><path d="M571.7157287525381 401.7157287525381 L520.9215533946385 296.6898380374437" stroke-width="5"/><path d="M600 390 L638.3476136844511 279.81857463485005" stroke-width="5"/><path d="M628.2842712474619 401.7157287525381 L733.3101619625563 350.92155339463847" stroke-width="5"/>
+      <circle cx="600" cy="430" r="40" fill="#FFFFFF"/>
+      <circle cx="600" cy="430" r="12" fill="#0284C7" stroke="none"/>
+      <rect x="840" y="400" width="80" height="60" rx="6" fill="#E2E8F0"/>
+    </g>
+    <text x="600" y="740" text-anchor="middle" font-size="22" font-family="Inter, Arial, sans-serif" fill="#64748B">QUICK-RELEASE BLADE / MOULD CASSETTE</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748B">
+    <rect x="870" y="842" width="290" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="1015" y="865" text-anchor="middle">PLACEHOLDER · 4:3 · 1200×900</text>
+    <text x="48" y="865">/images/details/cutting-head.svg</text>
+  </g>
+</svg>

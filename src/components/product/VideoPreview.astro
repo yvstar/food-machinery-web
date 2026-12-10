@@ -1,0 +1,119 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  videoUrl: string | null;
+  poster: string;
+  title: string;
+  duration?: string;
+  /** used to prefill the RFQ form when the video is not yet available */
+  productSlug?: string;
+  class?: string;
+}
+const { videoUrl, poster, title, duration, productSlug, class: className } = Astro.props;
+const t = useTranslations();
+
+/** Convert any YouTube URL to a privacy-friendly embed URL; null for MP4 / other */
+function youtubeEmbed(url: string | null): string | null {
+  if (!url) return null;
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0` : null;
+}
+const embed = youtubeEmbed(videoUrl);
+const mode = !videoUrl ? 'pending' : embed ? 'youtube' : 'mp4';
+---
+
+<!--
+  Lite video facade: only a poster image loads with the page.
+  The player (iframe or <video>) is mounted on click, never auto-loaded.
+-->
+<div class:list={['video-preview', className]} data-video data-mode={mode} data-src={embed ?? videoUrl ?? ''} data-title={title}>
+  <button
+    type="button"
+    class="group relative block aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-navy-950 text-start"
+    data-video-open
+    aria-haspopup="dialog"
+  >
+    <img src={poster} alt={`${title} — ${t('video.label')}`} width="1600" height="900" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover opacity-80 transition-opacity group-hover:opacity-60" />
+    <span class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></span>
+    <span class="absolute inset-0 flex items-center justify-center">
+      <span class="flex size-16 items-center justify-center rounded-full bg-white/95 text-cta-600 shadow-lg ring-8 ring-white/20 transition-transform group-hover:scale-105 md:size-20">
+        <Icon name="play" size={30} class="ms-1 fill-current" />
+      </span>
+    </span>
+    <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white">
+      <span>
+        <span class="block text-xs font-semibold tracking-wide text-sky-300 uppercase">{t('video.label')}</span>
+        <span class="mt-0.5 block text-sm font-semibold md:text-base">{t('video.play')}</span>
+      </span>
+      {duration && <span class="num rounded bg-black/60 px-2 py-1 text-xs font-medium">{duration}</span>}
+    </span>
+  </button>
+
+  <dialog class="m-auto w-[min(960px,calc(100vw-2rem))] overflow-visible bg-transparent p-0 backdrop:bg-navy-950/80" data-video-dialog aria-label={title}>
+    <div class="relative overflow-hidden rounded-lg bg-white shadow-2xl">
+      <button type="button" class="absolute end-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow hover:bg-white" data-video-close aria-label={t('video.close')}>
+        <Icon name="x" size={20} />
+      </button>
+      {
+        mode === 'pending' ? (
+          <div class="grid md:grid-cols-2 md:items-center md:bg-navy-950">
+            <img src={poster} alt="" width="1600" height="900" class="aspect-video w-full bg-navy-950 object-cover" loading="lazy" />
+            <div class="flex flex-col justify-center bg-white p-6 md:h-full md:p-8">
+              <span class="inline-flex size-11 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                <Icon name="clock" size={22} />
+              </span>
+              <h3 class="mt-4 text-xl font-bold">{t('video.pendingTitle')}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{t('video.pendingText')}</p>
+              <a href={`/contact?product=${productSlug ?? ''}&request=video#rfq`} class="btn btn-cta mt-6 self-start">
+                {t('video.request')}
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div class="aspect-video w-full bg-black" data-video-stage />
+        )
+      }
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-video-dialog]')!;
+    const stage = root.querySelector<HTMLElement>('[data-video-stage]');
+    const { mode, src = '', title = '' } = root.dataset;
+
+    const mount = () => {
+      if (!stage || mode === 'pending') return;
+      if (mode === 'youtube') {
+        const f = document.createElement('iframe');
+        f.src = src;
+        f.title = title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.className = 'size-full';
+        stage.replaceChildren(f);
+      } else {
+        const v = document.createElement('video');
+        v.src = src;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.className = 'size-full';
+        stage.replaceChildren(v);
+      }
+    };
+    const unmount = () => stage?.replaceChildren();
+
+    root.querySelector('[data-video-open]')?.addEventListener('click', () => {
+      mount();
+      dialog.showModal();
+    });
+    root.querySelector('[data-video-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', unmount);
+  });
+</script>

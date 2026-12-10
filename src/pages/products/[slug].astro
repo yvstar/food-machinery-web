@@ -1,0 +1,265 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import MachineImage from '@/components/ui/MachineImage.astro';
+import ProductGallery from '@/components/product/ProductGallery.astro';
+import VideoPreview from '@/components/product/VideoPreview.astro';
+import SpecTable from '@/components/product/SpecTable.astro';
+import ProductCard from '@/components/product/ProductCard.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+import RfqForm from '@/components/rfq/RfqForm.astro';
+import { products, getRelatedProducts } from '@/data/products';
+import { getCategory } from '@/data/categories';
+import { getFaqs } from '@/data/faqs';
+import { productCapacityRange, productPowerRange } from '@/lib/format';
+import { productJsonLd, faqJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
+import { useTranslations } from '@/i18n/ui';
+import type { Product } from '@/data/types';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const t = useTranslations();
+const category = getCategory(product.category);
+const productFaqs = getFaqs(product.faqIds);
+const related = getRelatedProducts(product, 3);
+
+const crumbs = [
+  { name: t('common.breadcrumbHome'), href: '/' },
+  { name: t('nav.products'), href: '/products' },
+  { name: category.name, href: `/products?category=${category.id}` },
+  { name: product.name },
+];
+
+const jsonLd = [
+  productJsonLd(product, Astro.site!),
+  ...(productFaqs.length ? [faqJsonLd(productFaqs)] : []),
+  breadcrumbJsonLd(
+    [
+      { name: t('common.breadcrumbHome'), path: '/' },
+      { name: t('nav.products'), path: '/products' },
+      { name: product.name, path: `/products/${product.slug}` },
+    ],
+    Astro.site!,
+  ),
+];
+---
+
+<BaseLayout title={`${product.name} (${product.series} Series)`} description={product.summary} image={product.images[0].src} jsonLd={jsonLd}>
+  <!-- Breadcrumb bar -->
+  <div class="border-b border-slate-200 bg-slate-50 py-3.5">
+    <div class="container-x">
+      <Breadcrumbs items={crumbs} />
+    </div>
+  </div>
+
+  <!-- Top 2-column PDP Hero -->
+  <section class="bg-white py-10 md:py-16">
+    <div class="container-x grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Gallery + Trial-run Video Entry -->
+      <div class="space-y-6 lg:col-span-6">
+        <ProductGallery images={product.images} />
+        <VideoPreview
+          videoUrl={product.videoUrl}
+          poster={product.videoPoster}
+          title={product.name}
+          duration={product.videoDurationLabel}
+          productSlug={product.slug}
+        />
+      </div>
+
+      <!-- Right: Key selling points, Applications, Compliance, Quick Inquiry -->
+      <div class="lg:col-span-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
+            {t('pdp.from')} {product.series}
+          </span>
+          <span class="num rounded bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+            {product.models.length} {t('pdp.models')}
+          </span>
+        </div>
+
+        <h1 class="mt-3 text-3xl leading-tight font-extrabold tracking-tight text-slate-900 md:text-4xl">
+          {product.name}
+        </h1>
+        <p class="mt-3 text-base font-medium text-slate-700 md:text-lg">{product.tagline}</p>
+        <p class="mt-3 max-w-[65ch] text-sm leading-relaxed text-slate-600">{product.summary}</p>
+
+        <!-- Quick spec strip -->
+        <dl class="num mt-6 grid grid-cols-3 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
+          <div>
+            <dt class="text-xs text-slate-500">{t('spec.capacity')}</dt>
+            <dd class="mt-1 font-bold text-slate-900">{productCapacityRange(product)}</dd>
+          </div>
+          <div class="border-s border-slate-200 ps-3">
+            <dt class="text-xs text-slate-500">{t('spec.power')}</dt>
+            <dd class="mt-1 font-bold text-slate-900">{productPowerRange(product)}</dd>
+          </div>
+          <div class="border-s border-slate-200 ps-3">
+            <dt class="text-xs text-slate-500">{t('spec.material')}</dt>
+            <dd class="mt-1 font-bold text-slate-900">{product.models[0].material.split(' ')[0]}</dd>
+          </div>
+        </dl>
+
+        <!-- Applications -->
+        <div class="mt-6">
+          <h2 class="text-xs font-semibold tracking-wide text-slate-500 uppercase">{t('pdp.applications')}</h2>
+          <ul class="mt-2.5 flex flex-wrap gap-2">
+            {
+              product.applications.map((app) => (
+                <li class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">{app}</li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Key advantages -->
+        <div class="mt-6">
+          <h2 class="text-xs font-semibold tracking-wide text-slate-500 uppercase">{t('pdp.highlights')}</h2>
+          <ul class="mt-2.5 space-y-2 text-sm text-slate-700">
+            {
+              product.highlights.map((h) => (
+                <li class="flex items-start gap-2">
+                  <Icon name="circle-check" size={18} class="mt-0.5 text-brand-600" />
+                  <span>{h}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Hygiene & Compliance -->
+        <div class="mt-6 rounded-lg border border-slate-200 bg-white p-4">
+          <h2 class="text-xs font-semibold tracking-wide text-slate-500 uppercase">{t('pdp.compliance')}</h2>
+          <ul class="mt-2.5 grid gap-2 sm:grid-cols-2">
+            {
+              product.compliance.map((c) => (
+                <li class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                  <Icon name="shield" size={16} class="text-emerald-600" />
+                  <span>{c}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="#rfq" class="btn btn-cta w-full sm:w-auto sm:px-6">
+            {t('cta.quoteLayout')}
+            <Icon name="arrow-right" size={18} class="rtl:rotate-180" />
+          </a>
+          <a href="#specs" class="btn btn-outline w-full sm:w-auto sm:px-5">
+            {t('cta.viewSpecs')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specifications Table -->
+  <section id="specs" class="section border-y border-slate-200 bg-slate-50">
+    <div class="container-x">
+      <SectionHeading eyebrow="Specifications" title={t('pdp.specsTitle')} lead={t('pdp.specsLead')} />
+      <div class="mt-8">
+        <SpecTable models={product.models} caption={`${product.name} technical specifications`} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Details & Pain Points -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <SectionHeading eyebrow="Construction" title={t('pdp.detailsTitle')} lead="Designed for continuous shifts, hygienic wash-down and low maintenance cost." />
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">
+        {
+          product.processDetails.map((d) => (
+            <div class="card flex flex-col overflow-hidden">
+              {d.image && (
+                <div class="border-b border-slate-200">
+                  <MachineImage image={d.image} sizes="(min-width: 768px) 50vw, 100vw" />
+                </div>
+              )}
+              <div class="flex items-start gap-4 p-6">
+                <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                  <Icon name={d.icon} size={20} />
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">{d.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{d.description}</p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Product FAQ -->
+  {
+    productFaqs.length > 0 && (
+      <section class="section border-y border-slate-200 bg-slate-50">
+        <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <SectionHeading eyebrow="FAQ" title={t('pdp.faqTitle')} />
+          </div>
+          <div class="lg:col-span-8">
+            <FaqList items={productFaqs} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Contextual RFQ -->
+  <section class="section bg-white">
+    <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <SectionHeading
+          eyebrow="Quotation"
+          title={t('pdp.rfqTitle')}
+          lead={`Tell us your target capacity, raw material and local voltage for the ${product.name}. We reply within 12 hours.`}
+        />
+        <div class="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-5 text-sm">
+          <p class="font-semibold text-slate-900">Models in {product.series} series</p>
+          <ul class="num mt-3 space-y-1.5 text-slate-600">
+            {
+              product.models.map((m) => (
+                <li class="flex justify-between gap-4">
+                  <span class="font-medium text-slate-800">{m.model}</span>
+                  <span>
+                    {m.capacity.min}–{m.capacity.max} {m.capacity.unit} · {m.powerKw} kW
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <RfqForm id="rfq" product={product} compact />
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Machines -->
+  <section class="section border-t border-slate-200 bg-slate-50">
+    <div class="container-x">
+      <SectionHeading eyebrow="Explore more" title={t('pdp.relatedTitle')} />
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {related.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

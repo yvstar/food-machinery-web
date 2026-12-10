@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import MachineImage from '@/components/ui/MachineImage.astro';
+import type { Product } from '@/data/types';
+import { getCategory } from '@/data/categories';
+import { productCapacityRange, productPowerRange } from '@/lib/format';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  product: Product;
+  headingLevel?: 'h2' | 'h3';
+}
+const { product: p, headingLevel: H = 'h3' } = Astro.props;
+const t = useTranslations();
+const specs = [
+  { icon: 'gauge', label: t('spec.capacity'), value: productCapacityRange(p) },
+  { icon: 'zap', label: t('spec.power'), value: productPowerRange(p) },
+  { icon: 'shield', label: t('spec.material'), value: p.models[0].material.split(' ')[0] },
+] as const;
+const href = `/products/${p.slug}`;
+---
+
+<!-- h-full + flex-col + mt-auto footer = equal-height cards in any grid row -->
+<article class="card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md" data-category={p.category}>
+  <a href={href} class="block border-b border-slate-200" tabindex="-1" aria-hidden="true">
+    <MachineImage image={p.images[0]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-xs font-semibold tracking-wide text-brand-600 uppercase">{getCategory(p.category).name}</p>
+    <H class="mt-1.5 text-lg leading-snug font-bold">
+      <a href={href} class="hover:text-brand-700">{p.name}</a>
+    </H>
+    <dl class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
+      {
+        specs.map((s) => (
+          <div class="flex items-start justify-between gap-3">
+            <dt class="flex items-center gap-2 text-slate-500">
+              <Icon name={s.icon} size={16} class="text-slate-400" />
+              {s.label}
+            </dt>
+            <dd class="num text-end font-semibold text-slate-900">{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+      <a href={href} class="btn btn-outline px-3">{t('cta.viewSpecs')}</a>
+      <a href={`/contact?product=${p.slug}#rfq`} class="btn btn-cta px-3">{t('cta.inquire')}</a>
+    </div>
+  </div>
+</article>
